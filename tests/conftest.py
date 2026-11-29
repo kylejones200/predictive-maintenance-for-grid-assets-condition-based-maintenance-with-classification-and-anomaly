@@ -1,13 +1,15 @@
-"""Pytest path setup for article companion code."""
+"""Shared fixtures: a small simulated SCADA table."""
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import pandas as pd
+import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-_src = ROOT / "src"
-if _src.is_dir() and str(_src) not in sys.path:
-    sys.path.insert(0, str(_src))
+from grid_maintenance.config import ScadaConfig
+from grid_maintenance.data import generate_synthetic_scada_data
+
+
+@pytest.fixture(scope="session")
+def small_scada() -> pd.DataFrame:
+    """400 simulated readings: enough for both models, fast to fit."""
+    return generate_synthetic_scada_data(ScadaConfig(samples=400, seed=7))
