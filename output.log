@@ -1,0 +1,22 @@
+SIMULATED: transformer SCADA readings come from the article's seeded generator, not from a utility.
+Simulated SCADA readings: 2000 rows, seed 42
+Failures: 722 (36.1%)
+
+Anomaly detection (Isolation Forest, contamination 0.05)
+Anomalies flagged: 100 of 2000 readings
+Failure rate: 48.0% among anomalies, 36.1% overall
+Mean temperature (C): 62.19 among anomalies, 60.23 overall
+
+Failure Prediction Report: (train 1500 rows, test 500 rows, 180 test failures)
+              precision    recall  f1-score   support
+
+     Healthy       0.65      0.78      0.71       320
+     Failure       0.40      0.26      0.31       180
+
+    accuracy                           0.59       500
+   macro avg       0.53      0.52      0.51       500
+weighted avg       0.56      0.59      0.57       500
+
+ROC AUC Score: 0.540
+
+Figures: figures/chapter5_sensor_trends.png, figures/chapter5_anomaly.png
